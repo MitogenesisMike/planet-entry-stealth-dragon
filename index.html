@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLANET ENTRY • STEALTH DRAGON</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .font-display {
+            font-family: 'Space Grotesk', 'Inter', system_ui, sans-serif;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+        }
+
+        .cinematic-bg {
+            background: radial-gradient(circle at 50% 20%, #1a2338 0%, #0a0c14 70%);
+        }
+
+        .section-header {
+            font-size: 2.25rem;
+            line-height: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.04em;
+        }
+
+        .video-container {
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+            border: 1px solid #334155;
+        }
+
+        .prompt-box {
+            background: #111827;
+            border: 1px solid #334155;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        }
+
+        .dragon-glow {
+            box-shadow: 0 0 15px rgb(103 232 249 / 0.15),
+                        0 10px 10px rgb(0 0 0 / 0.3);
+        }
+    </style>
+</head>
+<body class="bg-[#0a0c14] text-slate-200 cinematic-bg">
+    <!-- NAV -->
+    <nav class="border-b border-slate-800 bg-[#0a0c14]/80 backdrop-blur-lg sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-x-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-teal-500 flex items-center justify-center">
+                    <i class="fa-solid fa-dragon text-[#0a0c14] text-2xl"></i>
+                </div>
+                <div>
+                    <span class="font-display text-2xl tracking-tighter font-semibold">PLANET ENTRY</span>
+                    <span class="text-xs text-slate-500 block -mt-1 tracking-[3px]">STEALTH PROTOCOL</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-x-4">
+                <a href="https://grok.com/imagine/post/873978e0-cea3-4cfe-92cf-c446026934de" 
+                   target="_blank"
+                   class="px-4 py-2 text-sm rounded-full border border-slate-700 hover:bg-slate-900 transition-colors flex items-center gap-x-2">
+                    <i class="fa-solid fa-external-link-alt text-xs"></i>
+                    <span class="hidden sm:inline">View on Grok Imagine</span>
+                </a>
+                <button onclick="copyPrompt()" 
+                        class="px-5 py-2 bg-white text-[#0a0c14] rounded-full text-sm font-medium flex items-center gap-x-2 hover:bg-slate-100 transition-all active:scale-[0.985]">
+                    <i class="fa-solid fa-copy"></i>
+                    <span>Copy Prompt</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <div class="max-w-6xl mx-auto px-6 pt-16 pb-12">
+        <div class="flex flex-col items-center text-center">
+            <div class="inline-flex items-center gap-x-2 px-4 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs tracking-[2px] mb-6">
+                <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                <span class="text-emerald-400 font-medium">GROK IMAGINE • MAY 2026</span>
+            </div>
+            
+            <h1 class="font-display text-7xl md:text-8xl tracking-tighter font-bold leading-none mb-3">
+                PLANET ENTRY<br>
+                <span class="bg-gradient-to-r from-cyan-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">STEALTH DRAGON</span>
+            </h1>
+            
+            <p class="max-w-md text-xl text-slate-400 mt-2">
+                A silent predator descends through the upper atmosphere.
+            </p>
+            
+            <div class="flex items-center gap-x-4 mt-8">
+                <a href="#video" 
+                   class="px-8 py-4 bg-white text-[#0a0c14] rounded-2xl font-semibold flex items-center gap-x-3 hover:bg-slate-100 transition-all text-lg active:scale-[0.985]">
+                    <i class="fa-solid fa-play"></i>
+                    <span>Watch the Entry</span>
+                </a>
+                <a href="#prompt" 
+                   class="px-8 py-4 border border-slate-700 hover:bg-slate-900 rounded-2xl font-medium flex items-center gap-x-3 transition-all text-lg">
+                    <span>View Prompt</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- VIDEO SECTION -->
+    <div id="video" class="max-w-5xl mx-auto px-6 pb-16">
+        <div class="mb-4 flex items-end justify-between">
+            <div>
+                <div class="text-cyan-400 text-sm tracking-[3px] font-medium mb-1">Cinematic Sequence • 01</div>
+                <h2 class="font-display text-4xl tracking-tighter">Atmospheric Entry</h2>
+            </div>
+            <div class="text-right text-sm text-slate-500">
+                Stealth Mode • Silent Descent
+            </div>
+        </div>
+
+        <div class="video-container rounded-3xl overflow-hidden border border-slate-700 bg-black dragon-glow relative">
+            <video id="main-video" 
+                   class="w-full aspect-video bg-black" 
+                   controls 
+                   playsinline
+                   poster="">
+                <source src="planet-entry-stealth-dragon.mp4" type="video/mp4">
+            </video>
+            
+            <!-- Missing video overlay -->
+            <div id="video-missing" class="hidden absolute inset-0 bg-[#0a0c14]/95 flex flex-col items-center justify-center text-center p-8">
+                <div class="w-16 h-16 rounded-2xl bg-slate-800 flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-video text-4xl text-slate-400"></i>
+                </div>
+                <h3 class="font-display text-3xl tracking-tight mb-2">Video file not found</h3>
+                <p class="max-w-sm text-slate-400 mb-6">The <span class="font-mono text-cyan-400">planet-entry-stealth-dragon.mp4</span> file is missing from this folder.</p>
+                
+                <a href="https://grok.com/imagine/post/873978e0-cea3-4cfe-92cf-c446026934de" 
+                   target="_blank"
+                   class="inline-flex items-center gap-x-3 px-8 py-4 bg-white text-[#0a0c14] rounded-2xl font-semibold text-lg hover:bg-slate-100 active:scale-[0.985] transition-all">
+                    <i class="fa-solid fa-download"></i>
+                    <span>Download Video from Grok Imagine</span>
+                </a>
+                
+                <p class="text-xs text-slate-500 mt-6">After downloading, rename the file to <span class="font-mono">planet-entry-stealth-dragon.mp4</span><br>and place it in the same folder as this index.html</p>
+            </div>
+        </div>
+        
+        <div class="flex flex-wrap items-center justify-between gap-3 mt-4 text-sm">
+            <div class="flex items-center gap-x-4 text-slate-400">
+                <div class="flex items-center gap-x-1.5">
+                    <i class="fa-solid fa-globe fa-fw"></i>
+                    <span>Upper atmosphere entry</span>
+                </div>
+                <div class="w-px h-3 bg-slate-700"></div>
+                <div>Stealth dragon • Bio-luminescent scales</div>
+            </div>
+            
+            <a href="https://grok.com/imagine/post/873978e0-cea3-4cfe-92cf-c446026934de" 
+               target="_blank"
+               class="inline-flex items-center gap-x-2 text-cyan-400 hover:text-cyan-300 transition-colors font-medium">
+                <span>Download original from Grok</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- PROMPT SECTION -->
+    <div id="prompt" class="max-w-5xl mx-auto px-6 pb-20">
+        <div class="flex items-center justify-between mb-4">
+            <div>
+                <div class="text-cyan-400 text-sm tracking-[3px] font-medium">THE CODE</div>
+                <h2 class="font-display text-4xl tracking-tighter">Generation Prompt</h2>
+            </div>
+            <button onclick="copyPrompt()" 
+                    class="px-6 py-3 bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded-2xl text-sm flex items-center gap-x-2 transition-all active:scale-[0.985]">
+                <i class="fa-solid fa-copy"></i>
+                <span class="font-medium">Copy to Clipboard</span>
+            </button>
+        </div>
+
+        <div class="prompt-box rounded-3xl p-8 text-[15px] leading-relaxed text-slate-300 overflow-auto max-h-[420px]">
+            <pre id="prompt-text" class="whitespace-pre-wrap font-mono text-sm leading-snug">[PASTE THE FULL ORIGINAL PROMPT HERE]
+
+Example structure you can use:
+"A massive stealth dragon with obsidian scales and faint bioluminescent cyan patterns silently enters the atmosphere of a dark exoplanet. Cinematic low-angle shot from the surface looking up. Thick clouds part as the dragon's wings create minimal disturbance. Volumetric god rays, dramatic rim lighting, hyper-detailed scales with wet reflections, subtle particle effects from atmospheric friction, 8k cinematic quality, dark moody color grade, IMAX aspect ratio --ar 16:9 --stylize 250"</pre>
+        </div>
+        
+        <p class="text-xs text-slate-500 mt-3 px-1">
+            Replace the placeholder above with the exact prompt used in Grok Imagine. 
+            This is the most important reusable asset.
+        </p>
+    </div>
+
+    <!-- DETAILS -->
+    <div class="max-w-5xl mx-auto px-6 pb-16">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-slate-900/60 border border-slate-800 rounded-3xl p-6">
+                <div class="text-xs tracking-widest text-slate-500 mb-3">CREATION</div>
+                <div class="space-y-1 text-sm">
+                    <div><span class="text-slate-400">Tool:</span> <span class="font-medium">Grok Imagine Video</span></div>
+                    <div><span class="text-slate-400">Date:</span> May 23, 2026</div>
+                    <div><span class="text-slate-400">Type:</span> <span class="font-medium">Image-to-Video or Text-to-Video</span></div>
+                </div>
+            </div>
+            
+            <div class="bg-slate-900/60 border border-slate-800 rounded-3xl p-6">
+                <div class="text-xs tracking-widest text-slate-500 mb-3">VISUAL STYLE</div>
+                <div class="flex flex-wrap gap-2">
+                    <span class="px-3 py-1 bg-slate-800 text-xs rounded-full">Cinematic</span>
+                    <span class="px-3 py-1 bg-slate-800 text-xs rounded-full">Dark Fantasy</span>
+                    <span class="px-3 py-1 bg-slate-800 text-xs rounded-full">Sci-Fi</span>
+                    <span class="px-3 py-1 bg-slate-800 text-xs rounded-full">Atmospheric</span>
+                    <span class="px-3 py-1 bg-slate-800 text-xs rounded-full">Stealth</span>
+                </div>
+            </div>
+            
+            <div class="bg-slate-900/60 border border-slate-800 rounded-3xl p-6">
+                <div class="text-xs tracking-widest text-slate-500 mb-3">NEXT STEPS</div>
+                <div class="text-sm text-slate-300 space-y-2">
+                    <div class="flex items-start gap-2">
+                        <i class="fa-solid fa-check text-emerald-400 mt-1 fa-fw"></i>
+                        <span>Update prompt with real text</span>
+                    </div>
+                    <div class="flex items-start gap-2">
+                        <i class="fa-solid fa-check text-emerald-400 mt-1 fa-fw"></i>
+                        <span>Add downloaded .mp4 file</span>
+                    </div>
+                    <div class="flex items-start gap-2">
+                        <i class="fa-solid fa-check text-emerald-400 mt-1 fa-fw"></i>
+                        <span>Push to GitHub → Vercel auto-deploys</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="border-t border-slate-800 py-8">
+        <div class="max-w-5xl mx-auto px-6 text-xs text-slate-500 flex flex-col md:flex-row items-center justify-between gap-y-2">
+            <div>
+                Created with Grok Imagine • Saved for iteration &amp; deployment
+            </div>
+            <div class="flex items-center gap-x-5">
+                <a href="https://grok.com/imagine/post/873978e0-cea3-4cfe-92cf-c446026934de" target="_blank" class="hover:text-slate-300 transition-colors">Original Post</a>
+                <span class="text-slate-700">•</span>
+                <span>GitHub + Vercel ready</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function initializeTailwind() {
+            document.documentElement.style.setProperty('--accent', '#22d3ee');
+        }
+        
+        function copyPrompt() {
+            const promptElement = document.getElementById('prompt-text');
+            const text = promptElement.innerText.trim();
+            
+            if (text.includes('[PASTE THE FULL ORIGINAL PROMPT HERE]')) {
+                alert("Please replace the placeholder prompt with the real one first!");
+                return;
+            }
+            
+            navigator.clipboard.writeText(text).then(() => {
+                const btns = document.querySelectorAll('button');
+                btns.forEach(btn => {
+                    if (btn.innerText.includes('Copy')) {
+                        const originalHTML = btn.innerHTML;
+                        btn.innerHTML = `<i class="fa-solid fa-check"></i> <span>Copied!</span>`;
+                        btn.style.backgroundColor = '#166534';
+                        
+                        setTimeout(() => {
+                            btn.innerHTML = originalHTML;
+                            btn.style.backgroundColor = '';
+                        }, 1800);
+                    }
+                });
+            }).catch(() => {
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                alert('Prompt copied to clipboard!');
+            });
+        }
+        
+        document.addEventListener('keydown', function(e) {
+            if (e.metaKey && e.key === "/") {
+                e.preventDefault();
+                const promptSection = document.getElementById('prompt');
+                promptSection.scrollIntoView({ behavior: 'smooth' });
+                setTimeout(() => {
+                    document.getElementById('prompt-text').focus();
+                }, 600);
+            }
+        });
+        
+        function checkVideoFile() {
+            const video = document.getElementById('main-video');
+            const missingOverlay = document.getElementById('video-missing');
+            
+            if (!video || !missingOverlay) return;
+
+            video.addEventListener('error', () => {
+                missingOverlay.classList.remove('hidden');
+                video.style.display = 'none';
+            });
+
+            setTimeout(() => {
+                if (video.readyState === 0 && video.networkState === 3) {
+                    missingOverlay.classList.remove('hidden');
+                    video.style.display = 'none';
+                }
+            }, 800);
+
+            video.addEventListener('loadedmetadata', () => {
+                if (!missingOverlay.classList.contains('hidden')) {
+                    missingOverlay.classList.add('hidden');
+                    video.style.display = 'block';
+                }
+            });
+        }
+
+        window.addEventListener('load', checkVideoFile);
+        initializeTailwind();
+        console.log('%c[Planet Entry] Stealth Dragon showcase initialized.', 'color:#64748b');
+    </script>
+</body>
+</html>
